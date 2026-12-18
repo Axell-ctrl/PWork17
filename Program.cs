@@ -26,15 +26,6 @@ namespace Практическая_работа__17
             Console.ReadKey();
         }
 
-        static void HandleError(Exception ex)
-        {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"Что-то пошло не так! Ошибка: {ex.Message} Попробуйте ещё раз.");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-
-        
-
         protected virtual void PrintInfo()
         {
             Console.WriteLine("\n--- Информация о летающем транспортном средстве ---" +
@@ -74,15 +65,15 @@ namespace Практическая_работа__17
                 }
                 catch (FormatException fex)
                 {
-                    HandleError(fex);
+                    Program.HandleError(fex);
                 }
                 catch (OverflowException ofex)
                 {
-                    HandleError(ofex);
+                    Program.HandleError(ofex);
                 }
                 catch (Exception ex)
                 {
-                    HandleError(ex);
+                    Program.HandleError(ex);
                 }
             }
 
@@ -100,15 +91,15 @@ namespace Практическая_работа__17
                 }
                 catch (FormatException fex)
                 {
-                    HandleError(fex);
+                    Program.HandleError(fex);
                 }
                 catch (OverflowException ofex)
                 {
-                    HandleError(ofex);
+                    Program.HandleError(ofex);
                 }
                 catch (Exception ex)
                 {
-                    HandleError(ex);
+                    Program.HandleError(ex);
                 }
             }
 
@@ -126,15 +117,15 @@ namespace Практическая_работа__17
                 }
                 catch (FormatException fex)
                 {
-                    HandleError(fex);
+                    Program.HandleError(fex);
                 }
                 catch (OverflowException ofex)
                 {
-                    HandleError(ofex);
+                    Program.HandleError(ofex);
                 }
                 catch (Exception ex)
                 {
-                    HandleError(ex);
+                    Program.HandleError(ex);
                 }
             }
         }
@@ -163,13 +154,6 @@ namespace Практическая_работа__17
             Console.WriteLine("Объект класса Airplane удалён из памяти.");
         }
 
-        static void HandleError(Exception ex)
-        {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"Что-то пошло не так! Ошибка: {ex.Message} Попробуйте ещё раз.");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-
         protected override void InputInfo()
         {
             base.InputInfo();
@@ -188,15 +172,15 @@ namespace Практическая_работа__17
                 }
                 catch (FormatException fex)
                 {
-                    HandleError(fex);
+                    Program.HandleError(fex);
                 }
                 catch (OverflowException ofex)
                 {
-                    HandleError(ofex);
+                    Program.HandleError(ofex);
                 }
                 catch (Exception ex)
                 {
-                    HandleError(ex);
+                    Program.HandleError(ex);
                 }
             }
 
@@ -214,15 +198,15 @@ namespace Практическая_работа__17
                 }
                 catch (FormatException fex)
                 {
-                    HandleError(fex);
+                    Program.HandleError(fex);
                 }
                 catch (OverflowException ofex)
                 {
-                    HandleError(ofex);
+                    Program.HandleError(ofex);
                 }
                 catch (Exception ex)
                 {
-                    HandleError(ex);
+                    Program.HandleError(ex);
                 }
             }
         }
@@ -265,7 +249,7 @@ namespace Практическая_работа__17
     }
     internal class Program
     {
-        static void HandleError(Exception ex)
+        public static void HandleError(Exception ex)
         {
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine($"Что-то пошло не так! Ошибка: {ex.Message} Попробуйте ещё раз.");
