@@ -1,4 +1,4 @@
-﻿//************************************************************************************************************************************
+//************************************************************************************************************************************
 //*Практическая работа №17                                                                                                           *
 //*Сделал Егоров Н.Н, группа 2-ИСП                                                                                                   *
 //*Задание: Сделать родительский класс абстрактным, добавить наследника с новым полем и переопределить абстрактный расчётный метод.  *
@@ -14,12 +14,9 @@ namespace Практическая_работа__17
         double emptyWeight;
         double speed;
 
+        protected double Speed { get { return speed; } }
         public FlyingVehicle()
         {
-            model = "";
-            releaseYear = 0;
-            emptyWeight = 0;
-            speed = 0;
             Console.WriteLine("--- Сработал конструктор класса летающего транспортного средства ---");
         }
 
@@ -36,10 +33,7 @@ namespace Практическая_работа__17
             Console.ForegroundColor = ConsoleColor.White;
         }
 
-        protected double GetSpeed()
-        {
-            return speed;
-        }
+        
 
         protected virtual void PrintInfo()
         {
@@ -72,10 +66,10 @@ namespace Практическая_работа__17
                 {
                     Console.Write("Введите год выпуска: ");
                     releaseYear = UInt32.Parse(Console.ReadLine());
-                    if (releaseYear >= 1903)
+                    if (releaseYear >= 1903 && releaseYear <= 2026)
                         break;
                     Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("Серийные летательные аппараты начали производить с 1903 года. Попробуйте ещё раз!");
+                    Console.WriteLine("Год выпуска не может быть раньше 1903 года и не позже 2026 года. Попробуйте ещё раз!");
                     Console.ForegroundColor = ConsoleColor.White;
                 }
                 catch (FormatException fex)
@@ -161,8 +155,7 @@ namespace Практическая_работа__17
 
         public Airplane() : base()
         {
-            fuelCapacity = 0;
-            fuelConsumption = 0;
+            Console.WriteLine("Создание объекта 'Самолёт'");
         }
 
         ~Airplane()
@@ -244,13 +237,13 @@ namespace Практическая_работа__17
         protected override void CalculateMaxRange()
         {
             double flightHours = fuelCapacity / fuelConsumption;
-            double maxRange = flightHours * GetSpeed();
+            double maxRange = flightHours * Speed;
             Console.WriteLine($"Максимальное время в полёте: {Math.Round(flightHours, 2)} ч.");
             Console.WriteLine($"Максимальная дальность полёта: {Math.Round(maxRange, 2)} км.");
         }
         void DetermineFlightCategory()
         {
-            double maxRange = (fuelCapacity / fuelConsumption) * GetSpeed();
+            double maxRange = (fuelCapacity / fuelConsumption) * Speed;
             string category;
             if (maxRange >= 6000)
                 category = "Дальнемагистральный";
