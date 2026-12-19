@@ -13,19 +13,23 @@ namespace Практическая_работа__17
         uint releaseYear;
         double emptyWeight;
         double speed;
-
         protected double Speed { get { return speed; } }
         public FlyingVehicle()
         {
             Console.WriteLine("--- Сработал конструктор класса летающего транспортного средства ---");
         }
-
         ~FlyingVehicle()
         {
             Console.WriteLine("Объект класса FlyingVehicle удалён из памяти.");
             Console.ReadKey();
         }
-
+        protected void UpdateInfo(string model, uint releaseYear, double emptyWeight, double speed)
+        {
+            this.model = model;
+            this.releaseYear = releaseYear;
+            this.emptyWeight = emptyWeight;
+            this.speed = speed;
+        }
         protected virtual void PrintInfo()
         {
             Console.WriteLine("\n--- Информация о летающем транспортном средстве ---" +
@@ -34,7 +38,6 @@ namespace Практическая_работа__17
                 $"\nМасса пустого аппарата (в кг): {emptyWeight}" +
                 $"\nСкорость (в км/ч): {speed}");
         }
-
         protected virtual void InputInfo()
         {
             while (true)
@@ -63,18 +66,9 @@ namespace Практическая_работа__17
                     Console.WriteLine("Год выпуска не может быть раньше 1903 года и не позже 2026 года. Попробуйте ещё раз!");
                     Console.ForegroundColor = ConsoleColor.White;
                 }
-                catch (FormatException fex)
-                {
-                    Program.HandleError(fex);
-                }
-                catch (OverflowException ofex)
-                {
-                    Program.HandleError(ofex);
-                }
-                catch (Exception ex)
-                {
-                    Program.HandleError(ex);
-                }
+                catch (FormatException fex) { Program.HandleError(fex); }
+                catch (OverflowException ofex) { Program.HandleError(ofex); }
+                catch (Exception ex) { Program.HandleError(ex); }
             }
 
             while (true)
@@ -89,18 +83,9 @@ namespace Практическая_работа__17
                     Console.WriteLine("Масса пустого аппарата должна быть больше нуля! Попробуйте ещё раз.");
                     Console.ForegroundColor = ConsoleColor.White;
                 }
-                catch (FormatException fex)
-                {
-                    Program.HandleError(fex);
-                }
-                catch (OverflowException ofex)
-                {
-                    Program.HandleError(ofex);
-                }
-                catch (Exception ex)
-                {
-                    Program.HandleError(ex);
-                }
+                catch (FormatException fex) { Program.HandleError(fex); }
+                catch (OverflowException ofex) { Program.HandleError(ofex); }
+                catch (Exception ex) { Program.HandleError(ex); }
             }
 
             while (true)
@@ -115,45 +100,41 @@ namespace Практическая_работа__17
                     Console.WriteLine("Скорость должна быть числом больше нуля! Попробуйте ещё раз.");
                     Console.ForegroundColor = ConsoleColor.White;
                 }
-                catch (FormatException fex)
-                {
-                    Program.HandleError(fex);
-                }
-                catch (OverflowException ofex)
-                {
-                    Program.HandleError(ofex);
-                }
-                catch (Exception ex)
-                {
-                    Program.HandleError(ex);
-                }
+                catch (FormatException fex) { Program.HandleError(fex); }
+                catch (OverflowException ofex) { Program.HandleError(ofex); }
+                catch (Exception ex) { Program.HandleError(ex); }
             }
         }
-
         protected void CalculateSpeedInMetersPerSecond()
         {
             double speedMs = speed / 3.6;
             Console.WriteLine($"\nСкорость в метрах в секунду: {Math.Round(speedMs, 2)} м/с.");
         }
-
         protected abstract void CalculateMaxRange();
     }
-
     class Airplane : FlyingVehicle
     {
         double fuelCapacity;
         double fuelConsumption;
-
         public Airplane() : base()
         {
             Console.WriteLine("Создание объекта 'Самолёт'");
-        }
+            InputInfo();
 
+            Console.WriteLine("\nДемонстрация изменения данных через UpdateInfo:");
+            UpdateInfo("Ан-2", 1947, 3400, 180, 1200, 120);
+        }
         ~Airplane()
         {
             Console.WriteLine("Объект класса Airplane удалён из памяти.");
         }
-
+        void UpdateInfo(string model, uint releaseYear, double emptyWeight, double speed, double fuelCapacity, double fuelConsumption)
+        {
+            base.UpdateInfo(model, releaseYear, emptyWeight, speed);
+            this.fuelCapacity = fuelCapacity;
+            this.fuelConsumption = fuelConsumption;
+            PrintInfo();
+        }
         protected override void InputInfo()
         {
             base.InputInfo();
@@ -170,18 +151,9 @@ namespace Практическая_работа__17
                     Console.WriteLine("Запас топлива должен быть больше нуля! Попробуйте ещё раз.");
                     Console.ForegroundColor = ConsoleColor.White;
                 }
-                catch (FormatException fex)
-                {
-                    Program.HandleError(fex);
-                }
-                catch (OverflowException ofex)
-                {
-                    Program.HandleError(ofex);
-                }
-                catch (Exception ex)
-                {
-                    Program.HandleError(ex);
-                }
+                catch (FormatException fex) { Program.HandleError(fex); }
+                catch (OverflowException ofex) { Program.HandleError(ofex); }
+                catch (Exception ex) { Program.HandleError(ex); }
             }
 
             while (true)
@@ -196,28 +168,23 @@ namespace Практическая_работа__17
                     Console.WriteLine("Расход топлива должен быть больше нуля! Попробуйте ещё раз.");
                     Console.ForegroundColor = ConsoleColor.White;
                 }
-                catch (FormatException fex)
-                {
-                    Program.HandleError(fex);
-                }
-                catch (OverflowException ofex)
-                {
-                    Program.HandleError(ofex);
-                }
-                catch (Exception ex)
-                {
-                    Program.HandleError(ex);
-                }
+                catch (FormatException fex) { Program.HandleError(fex); }
+                catch (OverflowException ofex) { Program.HandleError(ofex); }
+                catch (Exception ex) { Program.HandleError(ex); }
             }
-        }
 
+            PrintInfo();
+        }
         protected override void PrintInfo()
         {
             base.PrintInfo();
             Console.WriteLine($"Запас топлива (в кг): {fuelCapacity}" +
                 $"\nРасход топлива (в кг/ч): {fuelConsumption}");
-        }
 
+            CalculateSpeedInMetersPerSecond();
+            CalculateMaxRange();
+            DetermineFlightCategory();
+        }
         protected override void CalculateMaxRange()
         {
             double flightHours = fuelCapacity / fuelConsumption;
@@ -237,17 +204,8 @@ namespace Практическая_работа__17
                 category = "Ближнемагистральный";
             Console.WriteLine($"Категория самолёта по дальности: {category}.");
         }
-        public static void ProcessAirplane()
-        {
-            Airplane airplane = new Airplane();
-            airplane.InputInfo();
-            airplane.PrintInfo();
-            airplane.CalculateSpeedInMetersPerSecond();
-            airplane.CalculateMaxRange();
-            airplane.DetermineFlightCategory();
-        }
     }
-    internal class Program
+ internal class Program
     {
         public static void HandleError(Exception ex)
         {
@@ -263,27 +221,11 @@ namespace Практическая_работа__17
             Console.Title = "Практическая работа №17";
             Console.WriteLine("Здравствуйте!");
             bool exitProgram = false;
+
             while (true)
             {
-                try
-                {
-                    Airplane.ProcessAirplane();
-                }
-                catch (FormatException fex)
-                {
-                    HandleError(fex);
-                    continue;
-                }
-                catch (OverflowException ofex)
-                {
-                    HandleError(ofex);
-                    continue;
-                }
-                catch (Exception ex)
-                {
-                    HandleError(ex);
-                    continue;
-                }
+                Airplane airplane = new Airplane();
+
                 while (true)
                 {
                     try
@@ -307,18 +249,9 @@ namespace Практическая_работа__17
                             break;
                         }
                     }
-                    catch (FormatException fex)
-                    {
-                        HandleError(fex);
-                    }
-                    catch (OverflowException ofex)
-                    {
-                        HandleError(ofex);
-                    }
-                    catch (Exception ex)
-                    {
-                        HandleError(ex);
-                    }
+                    catch (FormatException fex) { HandleError(fex); }
+                    catch (OverflowException ofex) { HandleError(ofex); }
+                    catch (Exception ex) { HandleError(ex); }
                 }
                 if (exitProgram == true)
                     break;
