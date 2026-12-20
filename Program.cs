@@ -183,7 +183,6 @@ namespace Практическая_работа__17
 
             CalculateSpeedInMetersPerSecond();
             CalculateMaxRange();
-            DetermineFlightCategory();
         }
         protected override void CalculateMaxRange()
         {
@@ -192,20 +191,8 @@ namespace Практическая_работа__17
             Console.WriteLine($"Максимальное время в полёте: {Math.Round(flightHours, 2)} ч.");
             Console.WriteLine($"Максимальная дальность полёта: {Math.Round(maxRange, 2)} км.");
         }
-        void DetermineFlightCategory()
-        {
-            double maxRange = (fuelCapacity / fuelConsumption) * Speed;
-            string category;
-            if (maxRange >= 6000)
-                category = "Дальнемагистральный";
-            else if (maxRange >= 2500)
-                category = "Среднемагистральный";
-            else
-                category = "Ближнемагистральный";
-            Console.WriteLine($"Категория самолёта по дальности: {category}.");
-        }
     }
- internal class Program
+    internal class Program
     {
         public static void HandleError(Exception ex)
         {
