@@ -121,14 +121,13 @@ namespace Практическая_работа__17
             Console.WriteLine("Создание объекта 'Самолёт'");
             InputInfo();
 
-            Console.WriteLine("\nДемонстрация изменения данных через UpdateInfo:");
-            UpdateInfo("Ан-2", 1947, 3400, 180, 1200, 120);
+            
         }
         ~Airplane()
         {
             Console.WriteLine("Объект класса Airplane удалён из памяти.");
         }
-        void UpdateInfo(string model, uint releaseYear, double emptyWeight, double speed, double fuelCapacity, double fuelConsumption)
+        public void UpdateInfo(string model, uint releaseYear, double emptyWeight, double speed, double fuelCapacity, double fuelConsumption)
         {
             base.UpdateInfo(model, releaseYear, emptyWeight, speed);
             this.fuelCapacity = fuelCapacity;
@@ -212,6 +211,8 @@ namespace Практическая_работа__17
             while (true)
             {
                 Airplane airplane = new Airplane();
+                Console.WriteLine("\nДемонстрация изменения данных через UpdateInfo:");
+                airplane.UpdateInfo("Ан-2", 1947, 3400, 180, 1200, 120);
 
                 while (true)
                 {
